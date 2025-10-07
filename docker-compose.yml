@@ -1,0 +1,76 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  # Base de datos PostgreSQL
+  postgres:
+    image: postgres:15
+    container_name: votacion_db
+    environment:
+      POSTGRES_DB: votacion_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    networks:
+      - votacion-network
+
+  # Backend Django
+  backend:
+    build: ./backend-django
+    container_name: votacion_backend
+    environment:
+      - DATABASE_URL=postgres://postgres:admin@postgres:5432/votacion_db
+      - DEBUG=True
+      - SECRET_KEY=tu-clave-secreta-aqui
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend-django:/app
+    depends_on:
+      - postgres
+    networks:
+      - votacion-network
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:3001"
+
+  # Frontend React
+  frontend:
+    build: ./frontend
+    container_name: votacion_frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:3001
+    depends_on:
+      - backend
+    networks:
+      - votacion-network
+
+  # pgAdmin (Opcional)
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: votacion_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@votacion.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - votacion-network
+
+volumes:
+  postgres_data:
+
+networks:
+  votacion-network:
+    driver: bridge

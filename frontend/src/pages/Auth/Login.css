@@ -1,0 +1,131 @@
+/* src/pages/Auth/Login.css */
+
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  background-color: #f4f7f6;
+  font-family: sans-serif;
+  padding: 20px;
+}
+
+/* NUEVO: Contenedor principal de la tarjeta */
+.auth-card {
+  display: flex; /* Habilita Flexbox para las columnas */
+  width: 100%;
+  max-width: 900px; /* Ancho máximo de la tarjeta */
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden; /* Asegura que los bordes redondeados se apliquen a los hijos */
+}
+
+/* NUEVO: Estilos para la columna de la imagen */
+.auth-image-section {
+  flex: 1; /* Ocupa la mitad del espacio */
+  background-color: #f0f4f8; /* Un fondo sutil para la imagen */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.auth-image-section img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* MODIFICADO: Estilos para la columna del formulario */
+.auth-form {
+  flex: 1; /* Ocupa la otra mitad del espacio */
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* --- Los estilos de los elementos internos del formulario siguen igual --- */
+
+.auth-form h2 {
+  margin-bottom: 25px;
+  color: #0D2D52;
+  text-align: center;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-weight: 600;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #0D2D52;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+  background-color: #1a4a8a;
+}
+
+.error-message {
+  color: #d93025;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.toggle-view {
+  margin-top: 20px;
+  color: #555;
+  text-align: center;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0 5px;
+}
+
+.toggle-btn:hover {
+  text-decoration: underline;
+}
+
+
+/* --- NUEVO: Media Query para hacerlo responsivo --- */
+@media (max-width: 768px) {
+  .auth-card {
+    flex-direction: column; /* Apila las columnas verticalmente */
+  }
+
+  /* Oculta la imagen en pantallas muy pequeñas para dar espacio al formulario */
+  .auth-image-section {
+    display: none;
+  }
+}

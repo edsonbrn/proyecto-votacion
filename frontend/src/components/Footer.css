@@ -1,0 +1,57 @@
+/* src/components/Footer.css */
+
+.footer {
+  background-color: #0D2D52; /* Azul oscuro */
+  color: white;
+  padding: 40px 20px;
+  font-family: sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-around; /* Distribuye el espacio entre columnas */
+  flex-wrap: wrap; /* Permite que las columnas se ajusten en pantallas pequeñas */
+  gap: 20px; /* Espacio entre columnas */
+}
+
+.footer-column {
+  flex: 1; /* Cada columna toma un espacio igual */
+  min-width: 200px; /* Ancho mínimo antes de que se reorganicen */
+}
+
+.footer-column h4 {
+  color: #FDB913; /* Color amarillo/dorado para los títulos */
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.footer-column p {
+  margin: 5px 0;
+  line-height: 1.6;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px; /* Espacio entre los íconos */
+}
+
+.social-icons a {
+  color: white;
+  text-decoration: none;
+  font-size: 24px; /* Tamaño de los íconos */
+  border: 1px solid white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.social-icons a:hover {
+  background-color: white;
+  color: #0D2D52;
+}

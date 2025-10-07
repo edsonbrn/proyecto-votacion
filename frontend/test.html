@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face-API.js Test</title>
+    <script defer src="https://unpkg.com/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+    <h1>Face-API.js Loading Test</h1>
+    <p id="status">Loading library...</p>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const statusEl = document.getElementById('status');
+            
+            if (typeof faceapi === 'undefined') {
+                statusEl.textContent = 'Error: face-api.js library failed to load.';
+                statusEl.style.color = 'red';
+                return;
+            }
+            statusEl.textContent = 'Library loaded. Loading models...';
+
+            try {
+                // 2. Load models from the folder
+                await faceapi.nets.tinyFaceDetector.loadFromUri('/models');
+                await faceapi.nets.faceLandmark68Net.loadFromUri('/models');
+                await faceapi.nets.faceRecognitionNet.loadFromUri('/models');
+                
+                statusEl.textContent = '✅ Success! All models loaded correctly.';
+                statusEl.style.color = 'green';
+
+            } catch (error) {
+                console.error('Test failed:', error);
+                statusEl.textContent = '❌ Error: Failed to load models. Check console for details.';
+                statusEl.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+</html>

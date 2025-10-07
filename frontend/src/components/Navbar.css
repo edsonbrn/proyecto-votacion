@@ -1,0 +1,54 @@
+/* Navbar.css */
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 12px 24px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  position: sticky; /* o fixed si quieres que quede siempre encima */
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 1000;
+}
+
+/* Logo a la izquierda */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Ajusta el tamaño del logo */
+.nav-logo img {
+  height: 48px;
+  width: auto;
+  display: block;
+}
+
+/* Links alineados a la derecha: MARGEN-LEFT AUTO empuja */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  margin-left: auto;    /* <- clave para empujar al extremo derecho */
+  align-items: center;
+}
+
+/* Estilos de los enlaces */
+.nav-links li a {
+  text-decoration: none;
+  color: #111827;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  transition: color .18s ease;
+}
+
+.nav-links li a:hover {
+  color: #0ea5e9; /* azul de ejemplo */
+}
